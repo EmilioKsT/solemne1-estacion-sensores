@@ -1,0 +1,21 @@
+# --- Datos ---
+# Solo se versiona la corrida final de la experiencia; el resto son pruebas.
+datos/*.csv
+!datos/datos_sensores_20260914_223944.csv
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# --- Arduino / IDE ---
+*.hex
+*.elf
+build/
+.vscode/
+.idea/
+
+# --- Sistema ---
+.DS_Store
+*~

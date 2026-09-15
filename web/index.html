@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monitor de sensores &middot; Solemne 1</title>
+<link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="marca">
+    <span class="logo">UNAB</span>
+    <div>
+      <h1>Estaci&oacute;n de actividad y condiciones ambientales</h1>
+      <p class="sub">Grupo 4 &middot; Arduino Uno &middot; adquisici&oacute;n conjunta a 1 Hz</p>
+    </div>
+  </div>
+  <div class="estado-conexion">
+    <span id="punto" class="punto"></span>
+    <div>
+      <div id="estado-titulo" class="estado-titulo">Conectando&hellip;</div>
+      <div id="estado-detalle" class="estado-detalle">Iniciando monitor</div>
+    </div>
+  </div>
+</header>
+
+
+<section class="barra-registro">
+  <div class="grabacion">
+    <span id="rec-punto" class="rec-punto"></span>
+    <div>
+      <div class="rec-titulo" id="rec-titulo">Registro detenido</div>
+      <div class="rec-archivo" id="rec-archivo">Sin archivo</div>
+    </div>
+  </div>
+
+  <div class="progreso-bloque">
+    <div class="progreso-cabecera">
+      <span><strong id="filas">0</strong> filas v&aacute;lidas</span>
+      <span class="tenue">m&iacute;nimo exigido: 300</span>
+    </div>
+    <div class="progreso"><div id="progreso-barra" class="progreso-barra"></div></div>
+    <div class="progreso-pie tenue" id="progreso-pie">Faltan 300 registros (5 min a 1 Hz)</div>
+  </div>
+
+  <div class="acciones">
+    <button id="btn-registro" class="btn btn-primario">Iniciar registro</button>
+    <button id="btn-nuevo" class="btn">Nuevo archivo</button>
+    <a id="btn-descargar" class="btn" href="/api/csv" download>Descargar CSV</a>
+  </div>
+</section>
+
+<main>
+  <section id="tarjetas" class="tarjetas"></section>
+
+  <section class="panel grafico-panel">
+    <div class="panel-cabecera">
+      <h2 id="grafico-titulo">Iluminancia</h2>
+      <div class="tenue" id="grafico-ayuda">Haz clic en una tarjeta para graficar esa variable</div>
+    </div>
+    <canvas id="grafico-principal" class="grafico-principal"></canvas>
+  </section>
+
+  <div class="dos-columnas">
+    <section class="panel">
+      <div class="panel-cabecera">
+        <h2>&Uacute;ltimas filas enviadas al CSV</h2>
+        <div class="tenue">tal como salen del puerto serial</div>
+      </div>
+      <pre id="crudas" class="crudas">Esperando datos&hellip;</pre>
+    </section>
+
+    <section class="panel">
+      <div class="panel-cabecera">
+        <h2>Bit&aacute;cora</h2>
+        <div class="tenue">conexi&oacute;n, archivos y detecciones</div>
+      </div>
+      <ul id="eventos" class="eventos"><li class="tenue">Sin eventos todav&iacute;a.</li></ul>
+    </section>
+  </div>
+
+  <section class="panel">
+    <div class="panel-cabecera">
+      <h2>Definici&oacute;n de columnas del CSV</h2>
+      <div class="tenue" id="encabezado-csv"></div>
+    </div>
+    <div class="tabla-envoltorio">
+      <table class="tabla" id="tabla-columnas">
+        <thead><tr><th>Columna</th><th>Contenido</th><th>Unidad</th><th>Sensor / origen</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer class="pie tenue">
+  CINF1P09 Programaci&oacute;n de Microprocesadores &middot; Universidad Andr&eacute;s Bello &middot;
+  Montaje experimental con fines acad&eacute;micos: no es un dispositivo de diagn&oacute;stico m&eacute;dico.
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
